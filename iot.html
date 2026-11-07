@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IoT คืออะไร</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#120b10;
+  --card:#2e1b20;
+  --card-edge:#4a3036;
+  --text:#fbeff0;
+  --muted:#cdb6b9;
+  --accent:#ff7a59;
+  --accent2:#ff4f7b;
+  --glow:#ffb066;
+  --font:"Noto Sans Thai","Sarabun",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#000;color:var(--text);font-family:var(--font);line-height:1.6}
+
+.slide{
+  min-height:100vh;
+  background:var(--bg);
+  padding:clamp(24px,6vw,80px);
+  display:flex;flex-direction:column;justify-content:center;
+  gap:28px;
+  border-bottom:1px solid #000;
+}
+.kicker{font-size:.95rem;color:var(--muted);font-weight:600}
+h1,h2{font-weight:700;line-height:1.25}
+h1{font-size:clamp(2.6rem,7vw,5rem)}
+h2{font-size:clamp(1.8rem,4.2vw,3rem)}
+.lead{font-size:clamp(1.05rem,2vw,1.4rem);color:var(--muted);font-weight:300;max-width:60ch}
+.rule{width:min(260px,50%);height:3px;border-radius:50%;
+  background:linear-gradient(90deg,transparent,var(--accent2),transparent)}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.card{
+  background:linear-gradient(135deg,#3b1c25,#2b1d19);
+  border:1px solid var(--card-edge);
+  border-radius:24px;padding:28px;
+}
+.card h3{font-size:1.35rem;font-weight:600;margin:12px 0 8px}
+.card p{color:var(--muted);font-weight:300;font-size:1.05rem}
+.card .ico{font-size:2rem}
+.badge{
+  display:inline-block;border:1px solid var(--accent);color:var(--accent);
+  padding:4px 12px;font-size:.85rem;letter-spacing:.04em;margin-bottom:12px
+}
+.card hr{border:0;border-top:1px solid #4a3036;margin:16px 0}
+.card small{color:#a8908f;font-size:.9rem}
+.circle{
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--accent2),var(--glow));
+  font-size:1.5rem;margin-bottom:6px
+}
+
+/* 1 cover */
+.cover{
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0;gap:0;
+  background:linear-gradient(90deg,#150a10 0 40%,#03050a 40%);
+}
+.cover .txt{padding:clamp(24px,6vw,80px);display:flex;flex-direction:column;gap:20px}
+.cover .sub{font-size:1.5rem;font-weight:300}
+.cover .by{font-size:1rem;letter-spacing:.05em}
+.cover .art{position:relative;height:100%;min-height:420px}
+.cloud{
+  position:absolute;top:6%;right:8%;width:300px;height:120px;border-radius:60px;
+  background:radial-gradient(circle,#fff0d8,#e8b97c);
+  filter:drop-shadow(0 0 40px #ffb066aa)
+}
+.node{position:absolute;font-size:3rem;filter:drop-shadow(0 0 18px #ffb066)}
+.n1{top:38%;left:20%}.n2{top:42%;right:12%}.n3{top:62%;left:40%}.n4{bottom:8%;right:16%}
+.lines{position:absolute;inset:0;width:100%;height:100%}
+
+/* split slides with image side */
+.split{display:grid;grid-template-columns:1fr 1fr;padding:0;gap:0}
+.split>.txt{padding:clamp(24px,6vw,70px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.split>.pic{background-size:cover;background-position:center;min-height:360px}
+.list{display:flex;flex-direction:column;gap:16px}
+.list .card{padding:18px 24px;display:flex;gap:16px;align-items:center;border-radius:20px}
+.list .card h3{margin:0 0 2px;font-size:1.2rem}
+.list .card p{font-size:1rem}
+.pic.home{background:
+  radial-gradient(circle at 45% 70%,#ffe3a0 0 6%,transparent 7%),
+  linear-gradient(120deg,#3a1710,#6b2b1d 45%,#2a1512)}
+.pic.city{background:
+  radial-gradient(circle at 70% 20%,#ffb066 0,transparent 30%),
+  linear-gradient(180deg,#8a5a4a,#2b2b3a 60%,#16161f)}
+.pic.future{background:
+  repeating-linear-gradient(115deg,transparent 0 22px,#b04cff55 22px 26px,transparent 26px 48px),
+  linear-gradient(180deg,#1a0f2b,#2b1245 60%,#0b0714)}
+
+.note{text-align:center;font-size:.85rem;color:#777;padding:14px;background:#000}
+
+@media (max-width:800px){
+  .cover,.split{grid-template-columns:1fr}
+  .cover{background:var(--bg)}
+  .cover .art{min-height:320px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- 1: ปก -->
+<section class="slide cover">
+  <div class="txt">
+    <h1>IoT คืออะไร</h1>
+    <p class="sub">สำหรับคนไม่เคยเข้าใจมาก่อน</p>
+    <div class="rule"></div>
+    <p class="by">จัดทำโดย IET28/1 นายณัฐวุฒิ อินาวา</p>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="cloud"></div>
+    <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <g stroke="#ffb066" stroke-width=".3" fill="none">
+        <line x1="75" y1="15" x2="25" y2="42"/><line x1="75" y1="15" x2="85" y2="46"/>
+        <line x1="75" y1="15" x2="47" y2="66"/><line x1="75" y1="15" x2="82" y2="88"/>
+      </g>
+    </svg>
+    <span class="node n1">⌚</span><span class="node n2">💡</span>
+    <span class="node n3">🔊</span><span class="node n4">🏠</span>
+  </div>
+</section>
+
+<!-- 2: IoT คืออะไร -->
+<section class="slide">
+  <p class="kicker">เริ่มจากภาพง่าย ๆ</p>
+  <h2>IoT คือสิ่งของที่เชื่อมต่ออินเทอร์เน็ต</h2>
+  <p class="lead">อุปกรณ์รับรู้สิ่งรอบตัว ส่งข้อมูล และรับคำสั่งจากเราได้</p>
+  <div class="rule"></div>
+  <div class="cards">
+    <div class="card"><div class="ico">📡</div><h3>สิ่งของหรืออุปกรณ์</h3>
+      <p>อุปกรณ์รับรู้ข้อมูลจากโลกจริง เช่น อุณหภูมิ การเคลื่อนไหว หรือชีพจร</p></div>
+    <div class="card"><div class="ico">🔗</div><h3>อินเทอร์เน็ต</h3>
+      <p>อินเทอร์เน็ตส่งข้อมูลไปยังระบบ และนำคำสั่งกลับมาที่อุปกรณ์</p></div>
+    <div class="card"><div class="ico">📲</div><h3>ข้อมูลและการสั่งงาน</h3>
+      <p>ผู้ใช้ดูข้อมูลหรือสั่งงานได้จากระยะไกล</p></div>
+  </div>
+</section>
+
+<!-- 3: ตัวอย่างรอบตัว -->
+<section class="slide">
+  <p class="kicker">ตัวอย่างรอบตัวเรา</p>
+  <h2>IoT อยู่ใกล้ตัวกว่าที่คิด</h2>
+  <p class="lead">หลายอุปกรณ์ที่เราใช้ทุกวันกำลังรับข้อมูลและตอบสนองเราอยู่</p>
+  <div class="rule"></div>
+  <p class="lead">ลองสังเกตอุปกรณ์ที่เชื่อมต่อกับโทรศัพท์หรืออินเทอร์เน็ตในชีวิตประจำวัน</p>
+  <div class="cards">
+    <div class="card"><div class="ico">⌚</div><h3>Smart Watch</h3>
+      <p>วัดชีพจร นับก้าว และแจ้งเตือนจากโทรศัพท์</p></div>
+    <div class="card"><div class="ico">🔊</div><h3>Smart Speaker</h3>
+      <p>รับคำสั่งเสียง เปิดเพลง ตอบคำถาม และควบคุมอุปกรณ์อื่น</p></div>
+  </div>
+</section>
+
+<!-- 4: Smart Home -->
+<section class="slide split">
+  <div class="txt">
+    <h2>บ้านที่ตอบสนองเราได้<br>ด้วย Smart Home</h2>
+    <div class="list">
+      <div class="card"><span class="ico">💡</span><div><h3>หลอดไฟ</h3><p>เปิดปิดและปรับความสว่างผ่านแอป</p></div></div>
+      <div class="card"><span class="ico">📹</span><div><h3>กล้องวงจรปิด</h3><p>ดูภาพและรับการแจ้งเตือนจากที่ไหนก็ได้</p></div></div>
+      <div class="card"><span class="ico">🧊</span><div><h3>ตู้เย็น</h3><p>ตรวจอุณหภูมิและช่วยติดตามอาหาร</p></div></div>
+    </div>
+  </div>
+  <div class="pic home" role="img" aria-label="ภายในบ้านที่มีโคมไฟและตู้เย็น"></div>
+</section>
+
+<!-- 5: ประโยชน์ -->
+<section class="slide">
+  <p class="kicker">ประโยชน์ที่สัมผัสได้</p>
+  <h2>IoT ทำให้ชีวิตสะดวกขึ้นและใช้พลังงานคุ้มขึ้น</h2>
+  <p class="lead">เมื่ออุปกรณ์รับรู้สถานการณ์ ระบบก็ช่วยทำงานแทนเราได้มากขึ้น</p>
+  <div class="rule"></div>
+  <div class="cards">
+    <div class="card"><div class="circle">📲</div><h3>สั่งงานจากทุกที่</h3>
+      <p>สั่งงานอุปกรณ์ได้จากทุกที่ ลดขั้นตอนที่ต้องทำเอง</p></div>
+    <div class="card"><div class="circle">🕒</div><h3>ทำงานตามเงื่อนไข</h3>
+      <p>ระบบทำงานตามเวลา คน หรือเงื่อนไขที่กำหนด</p></div>
+    <div class="card"><div class="circle">⚡</div><h3>ใช้พลังงานพอดี</h3>
+      <p>เซนเซอร์ช่วยปิดอุปกรณ์ที่ไม่ได้ใช้งาน และลดการใช้พลังงานเกินจำเป็น</p></div>
+  </div>
+</section>
+
+<!-- 6: Smart City -->
+<section class="slide split">
+  <div class="txt">
+    <h2>เมื่อ IoT ขยายจากบ้านสู่เมือง ก็เกิด Smart City</h2>
+    <div class="list">
+      <div class="card"><span class="ico">🚦</span><div><p><strong>ไฟจราจรอัจฉริยะ:</strong> ปรับจังหวะตามปริมาณรถ</p></div></div>
+      <div class="card"><span class="ico">📡</span><div><p>เซนเซอร์ช่วยติดตามที่จอดรถ คุณภาพอากาศ และการใช้พลังงาน</p></div></div>
+      <div class="card"><span class="ico">🏙️</span><div><p>ข้อมูลแบบเรียลไทม์ช่วยให้เมืองบริหารทรัพยากรได้ดีขึ้น</p></div></div>
+    </div>
+  </div>
+  <div class="pic city" role="img" aria-label="ถนนในเมืองตอนพระอาทิตย์ตก"></div>
+</section>
+
+<!-- 7: สิ่งที่ต้องพิจารณา -->
+<section class="slide">
+  <p class="kicker">ก่อนเชื่อมต่ออุปกรณ์</p>
+  <h2>สิ่งที่ต้องพิจารณาก่อนใช้ IoT</h2>
+  <p class="lead">ความสะดวกควรมาพร้อมการดูแลความปลอดภัยและข้อมูลส่วนตัว</p>
+  <div class="rule"></div>
+  <div class="cards">
+    <div class="card"><span class="badge">SECURITY · ความปลอดภัย</span>
+      <h3>ป้องกันไม่ให้คนอื่นเข้าถึงอุปกรณ์</h3>
+      <p>ตั้งรหัสผ่านที่เดายาก อัปเดตระบบ และเลือกอุปกรณ์ที่น่าเชื่อถือ</p>
+      <hr><small>ดูแลบัญชี อุปกรณ์ และเครือข่ายให้ดี</small></div>
+    <div class="card"><span class="badge">PRIVACY · ความเป็นส่วนตัว</span>
+      <h3>รู้ว่าข้อมูลของเราไปที่ไหน</h3>
+      <p>รู้ว่าอุปกรณ์เก็บข้อมูลอะไร ใครเข้าถึงได้ และข้อมูลถูกนำไปใช้อย่างไร</p>
+      <hr><small>ยิ่งเชื่อมต่อมาก ยิ่งต้องใส่ใจข้อมูลมากขึ้น</small></div>
+  </div>
+</section>
+
+<!-- 8: สรุป -->
+<section class="slide split">
+  <div class="txt">
+    <p class="kicker">ภาพรวมในประโยคเดียว</p>
+    <h2>IoT คือการเชื่อมต่อเพื่อชีวิตที่ดีขึ้นในอนาคต</h2>
+    <div class="rule"></div>
+    <p class="lead">สิ่งของรับรู้ข้อมูล อินเทอร์เน็ตเชื่อมข้อมูล และระบบช่วยให้เราตัดสินใจหรือสั่งงานได้ฉลาดขึ้น</p>
+    <p class="lead">เริ่มใช้โดยเลือกอุปกรณ์ที่จำเป็น รักษาความปลอดภัย และใส่ใจความเป็นส่วนตัว</p>
+  </div>
+  <div class="pic future" role="img" aria-label="เส้นแสงสีม่วงตามทางเดินในเมืองยามค่ำ"></div>
+</section>
+
+<p class="note">จัดทำโดย IET28/1 นายณัฐวุฒิ อินาวา</p>
+</body>
+</html>
